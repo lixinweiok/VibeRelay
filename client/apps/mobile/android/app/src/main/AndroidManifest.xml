@@ -1,0 +1,38 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" tools:replace="android:maxSdkVersion"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" tools:replace="android:maxSdkVersion"/>
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.VIEW"/>
+      <category android:name="android.intent.category.BROWSABLE"/>
+      <data android:scheme="https"/>
+    </intent>
+  </queries>
+  <application android:name=".MainApplication" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="true" android:theme="@style/AppTheme" android:supportsRtl="true" android:enableOnBackInvokedCallback="false" android:usesCleartextTraffic="true" android:fullBackupContent="@xml/secure_store_backup_rules" android:dataExtractionRules="@xml/secure_store_data_extraction_rules">
+    <meta-data android:name="com.hotupdater.CHANNEL" android:value="production"/>
+    <meta-data android:name="com.hotupdater.PUBLIC_KEY" android:value="-----BEGIN PUBLIC KEY-----&#xA;MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA8tywRQI3pU+zPXZqA3O/&#xA;T06hxA2fVzfiCX00d6xoifyhmgEdzwtyOPL0BCvTo8/VrtvDvENKS+r+UBk4dbu6&#xA;h5FGN3FAZBXDFS1Z6QZ5Oc1dNJeCxFc/qdqVE/juIcB7fniaZApWIw2Ue4V8X4cS&#xA;dJt6KiZzPBWvyf1u0reCmmOaNHNdPL9hTrQtpO7bUNkh/hgu43wtTnS+4K8Yb/An&#xA;VBMTV/9azLMvHCMkdpsNf+wdDRbV0wLkvhjL/bqbsF1xlgqIenWzcooGPh5l2kSJ&#xA;D9gz+0bwkGoK7nJW/jRIjGtrHe8lnAzr4JAGfuq7/PvVte//OLjJkDwZZDL3MsZC&#xA;G4DJzu8GDAK4G8YDsPK3GwV+kAjkOe6501snq9f1qRoWjLRg+UmxvuG69Ws6j6qz&#xA;RnwNWCONnhDS+N80wlFal/lpQ8S1eDTarmrDHK++Vp0fSuQoUHEjxCT+k+94fmmH&#xA;Bu47C30WqU3OekHYvnQlofaebMurNZiYgDzVdl6rtJqSPwf4WA2vVq7KsZOwSJk3&#xA;X59VYUsDBB0KkmsLL2t7MHlC8eIPBYnNA8K2NYN1Vkk7DTkLrDe6+N1T1C1gZtVb&#xA;LkQ3wtMJSIlIqIz73o/Q1Hb0wDVPDj3zjfvQ9FXq4Va4nG7ikn1R4HSjWvSu2xY0&#xA;ALxhBukkaiM4u9B7E5JmjBMCAwEAAQ==&#xA;-----END PUBLIC KEY-----"/>
+    <meta-data android:name="expo.modules.updates.ENABLED" android:value="false"/>
+    <meta-data android:name="expo.modules.updates.ENABLE_BSDIFF_PATCH_SUPPORT" android:value="true"/>
+    <meta-data android:name="expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH" android:value="ALWAYS"/>
+    <meta-data android:name="expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS" android:value="0"/>
+    <activity android:name=".MainActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode|smallestScreenSize" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.App.SplashScreen" android:exported="true" android:screenOrientation="portrait">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="deepseek-remote"/>
+        <data android:scheme="exp+deepseek-remote"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

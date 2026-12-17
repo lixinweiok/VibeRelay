@@ -1,0 +1,39 @@
+{
+  "name": "deepseek-remote-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "node scripts/relay-watchdog.mjs",
+    "dev:mobile": "pnpm --filter @deepseek-remote/mobile start",
+    "dev:mobile:android": "pnpm --filter @deepseek-remote/mobile android",
+    "dev:mobile:ios": "pnpm --filter @deepseek-remote/mobile ios",
+    "dev:relay": "node scripts/relay-watchdog.mjs",
+    "dev:server:watchdog": "node scripts/relay-watchdog.mjs",
+    "dev:server": "pnpm --filter deepseek-remote dev",
+    "deepseek-remote": "node scripts/relay-watchdog.mjs",
+    "deepseek-remote:cli": "NODE_ENV=development pnpm --filter deepseek-remote exec tsx src/cli.ts",
+    "lint": "oxlint apps packages --import-plugin --react-plugin --jsx-a11y-plugin --vitest-plugin && pnpm format:check",
+    "lint:fix": "oxlint apps packages --import-plugin --react-plugin --jsx-a11y-plugin --vitest-plugin --fix && pnpm format",
+    "format": "oxfmt . --write",
+    "format:check": "oxfmt . --check",
+    "build": "pnpm -r --if-present build",
+    "changeset": "changeset",
+    "version-packages:npm": "node scripts/version-packages.mjs npm",
+    "version-packages:mobile": "node scripts/version-packages.mjs mobile",
+    "release": "changeset publish",
+    "test:release": "node --test scripts/mobile-release-version.test.mjs && pnpm --filter @deepseek-remote/mobile exec vitest run src/lib/mobile-release-version.test.ts",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter deepseek-remote test",
+    "test:live:mobile-stream": "DEEPSEEK_REMOTE_LIVE_APP_SERVER_TEST=1 pnpm --filter deepseek-remote test -- live-mobile-stream-contract.test.ts"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "node-addon-api": "^8.7.0",
+    "node-gyp": "^12.3.0",
+    "oxfmt": "^0.47.0",
+    "oxlint": "^1.62.0",
+    "typescript": "~5.9.2"
+  },
+  "packageManager": "pnpm@11.2.2"
+}
